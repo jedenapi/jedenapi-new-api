@@ -37,6 +37,12 @@ func TestLanguageFromUserSetting(t *testing.T) {
 		{"zh-Hant-TW", LangZhTW},
 		{"zh", LangZhCN},
 		{"en", LangEn},
+		{"pl", LangPl},
+		{"pl-PL", LangPl},
+		{"pl_PL", LangPl},
+		{"de", LangDe},
+		{"de-DE", LangDe},
+		{"de-AT", LangDe},
 		{"fr", LangEn},
 		{"ja", LangEn},
 	} {

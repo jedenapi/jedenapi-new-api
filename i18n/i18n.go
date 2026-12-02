@@ -20,6 +20,8 @@ const (
 	LangZhCN    = "zh-CN"
 	LangZhTW    = "zh-TW"
 	LangEn      = "en"
+	LangPl      = "pl"
+	LangDe      = "de"
 	DefaultLang = LangEn // Fallback to English if language not supported
 )
 
@@ -41,7 +43,7 @@ func Init() error {
 		bundle.RegisterUnmarshalFunc("yaml", yaml.Unmarshal)
 
 		// Load embedded translation files
-		files := []string{"locales/zh-CN.yaml", "locales/zh-TW.yaml", "locales/en.yaml"}
+		files := []string{"locales/zh-CN.yaml", "locales/zh-TW.yaml", "locales/en.yaml", "locales/pl.yaml", "locales/de.yaml"}
 		for _, file := range files {
 			_, err := bundle.LoadMessageFileFS(localeFS, file)
 			if err != nil {
@@ -54,6 +56,8 @@ func Init() error {
 		localizers[LangZhCN] = i18n.NewLocalizer(bundle, LangZhCN)
 		localizers[LangZhTW] = i18n.NewLocalizer(bundle, LangZhTW)
 		localizers[LangEn] = i18n.NewLocalizer(bundle, LangEn)
+		localizers[LangPl] = i18n.NewLocalizer(bundle, LangPl)
+		localizers[LangDe] = i18n.NewLocalizer(bundle, LangDe)
 
 		// Set the TranslateMessage function in common package
 		common.TranslateMessage = T
@@ -200,6 +204,10 @@ func normalizeLang(lang string) string {
 		return LangZhCN
 	case strings.HasPrefix(lang, "en"):
 		return LangEn
+	case lang == "pl" || strings.HasPrefix(lang, "pl-"):
+		return LangPl
+	case lang == "de" || strings.HasPrefix(lang, "de-"):
+		return LangDe
 	default:
 		return DefaultLang
 	}
@@ -207,7 +215,7 @@ func normalizeLang(lang string) string {
 
 // SupportedLanguages returns a list of supported language codes
 func SupportedLanguages() []string {
-	return []string{LangZhCN, LangZhTW, LangEn}
+	return []string{LangZhCN, LangZhTW, LangEn, LangPl, LangDe}
 }
 
 // IsSupported checks if a language code is supported
