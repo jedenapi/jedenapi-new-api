@@ -17,7 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import axios, { type AxiosRequestConfig } from 'axios'
-import { t } from 'i18next'
+import i18next, { t } from 'i18next'
 
 import {
   applyAuthRotation,
@@ -143,6 +143,18 @@ api.interceptors.response.use(
     throw error
   }
 )
+
+// JEDEN: tell the backend which interface language the visitor chose, so
+// emails and messages for visitors who are not logged in follow the page
+// language instead of the browser's system language. A saved account
+// language still takes priority on the backend.
+api.interceptors.request.use((config) => {
+  const language = i18next.resolvedLanguage || i18next.language
+  if (language && !config.headers.has('Accept-Language')) {
+    config.headers.set('Accept-Language', language)
+  }
+  return config
+})
 
 api.interceptors.request.use(async (config) => {
   if (config.singleUseAuthorization || config.headers.has('X-Security-Proof')) {
