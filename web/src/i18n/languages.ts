@@ -17,12 +17,14 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 export const INTERFACE_LANGUAGE_OPTIONS = [
-  { code: 'zhCN', label: '简体中文' },
+  { code: 'pl', label: 'Polski' },
   { code: 'en', label: 'English' },
+  { code: 'de', label: 'Deutsch' },
   { code: 'fr', label: 'Français' },
   { code: 'ru', label: 'Русский' },
   { code: 'ja', label: '日本語' },
   { code: 'vi', label: 'Tiếng Việt' },
+  { code: 'zhCN', label: '简体中文' },
   { code: 'zhTW', label: '繁體中文' },
 ] as const
 

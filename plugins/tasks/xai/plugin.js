@@ -73,6 +73,8 @@ export const meta = {
   description: {
     en: "xAI Grok Imagine video generation (text-to-video, image-to-video, reference-to-video, video editing, and video extension)",
     zh: "xAI Grok Imagine 视频生成（文生视频、图生视频、参考生视频、视频编辑、视频延长）",
+    de: "Videogenerierung mit xAI Grok Imagine (Text-zu-Video, Bild-zu-Video, mit Referenzmaterial, Videobearbeitung und Videoverlängerung)",
+    pl: "Generowanie wideo za pomocą xAI Grok Imagine (na podstawie tekstu, obrazu i materiałów referencyjnych, a także edycja i rozszerzanie wideo)",
   },
   version: "1.2.0",
   author: { name: "QuantumNous" },

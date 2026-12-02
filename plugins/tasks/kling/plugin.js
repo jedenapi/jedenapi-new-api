@@ -6,6 +6,8 @@ export const meta = {
   description: {
     en: "Kuaishou Kling video generation (text-to-video and image-to-video)",
     zh: "快手可灵视频生成（文生视频、图生视频）",
+    de: "Videogenerierung mit Kuaishou Kling (Text-zu-Video und Bild-zu-Video)",
+    pl: "Generowanie wideo za pomocą Kuaishou Kling (na podstawie tekstu i obrazu)",
   },
   version: "1.2.1",
   author: { name: "QuantumNous" },

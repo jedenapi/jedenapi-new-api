@@ -8,6 +8,8 @@ export const meta = {
   description: {
     en: "SunoAPI project music and lyrics generation",
     zh: "SunoAPI 项目 音乐与歌词生成",
+    de: "Generierung von Musik und Songtexten mit dem SunoAPI-Projekt",
+    pl: "Generowanie muzyki i tekstów piosenek w ramach projektu SunoAPI",
   },
   version: "1.1.0",
   author: { name: "QuantumNous" },

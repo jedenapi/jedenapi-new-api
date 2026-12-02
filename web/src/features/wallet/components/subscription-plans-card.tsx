@@ -296,8 +296,10 @@ export function SubscriptionPlansCard({
                   <>
                     <span className='text-muted-foreground/30'>·</span>
                     <span className='text-muted-foreground'>
-                      {allSubscriptions.length - activeSubscriptions.length}{' '}
-                      {t('expired')}
+                      {t('Inactive subscriptions: {{count}}', {
+                        count:
+                          allSubscriptions.length - activeSubscriptions.length,
+                      })}
                     </span>
                   </>
                 )}

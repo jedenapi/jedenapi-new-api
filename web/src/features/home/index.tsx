@@ -16,7 +16,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useMemo, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { PublicLayout } from '@/components/layout'
@@ -29,6 +29,44 @@ import { useAuthStore } from '@/stores/auth-store'
 import { CTA, Features, Hero, HowItWorks, Stats } from './components'
 import { useHomePageContent } from './hooks'
 
+function selectLocalizedHomeHtml(content: string, language: string): string {
+  if (!isLikelyHtml(content) || typeof DOMParser === 'undefined') return content
+
+  const parsed = new DOMParser().parseFromString(content, 'text/html')
+  const variants = Array.from(
+    parsed.querySelectorAll<HTMLElement>('[data-home-locale]')
+  )
+  if (variants.length === 0) return content
+
+  const rawLanguage = language.trim().replaceAll('_', '-').toLowerCase()
+  let locale = rawLanguage.split('-')[0]
+
+  if (
+    rawLanguage === 'zhtw' ||
+    rawLanguage.startsWith('zh-tw') ||
+    rawLanguage.startsWith('zh-hk') ||
+    rawLanguage.startsWith('zh-mo') ||
+    rawLanguage.startsWith('zh-hant')
+  ) {
+    locale = 'zhtw'
+  } else if (rawLanguage.startsWith('zh')) {
+    locale = 'zhcn'
+  }
+
+  const selected =
+    variants.find(
+      (variant) =>
+        variant.getAttribute('data-home-locale')?.toLowerCase() === locale
+    ) ??
+    variants.find(
+      (variant) =>
+        variant.getAttribute('data-home-locale')?.toLowerCase() === 'en'
+    ) ??
+    variants[0]
+
+  return selected.outerHTML
+}
+
 export function Home() {
   const { i18n, t } = useTranslation()
   const iframeRef = useRef<HTMLIFrameElement>(null)
@@ -36,6 +74,10 @@ export function Home() {
   const { auth } = useAuthStore()
   const isAuthenticated = !!auth.user
   const { content, isLoaded, isUrl } = useHomePageContent()
+  const localizedContent = useMemo(
+    () => selectLocalizedHomeHtml(content, i18n.resolvedLanguage || i18n.language),
+    [content, i18n.language, i18n.resolvedLanguage]
+  )
 
   const syncIframePreferences = useCallback(() => {
     try {
@@ -100,9 +142,10 @@ export function Home() {
           <RichContent
             mode='html'
             htmlVariant='isolated'
-            content={content}
+            content={localizedContent}
             className='custom-home-content'
           />
+          <Footer />
         </PublicLayout>
       )
     }

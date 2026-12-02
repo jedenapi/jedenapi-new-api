@@ -19,6 +19,7 @@ For commercial licensing, please contact support@quantumnous.com
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { normalizeInterfaceLanguage } from '@/i18n/languages'
 import { useStatus } from '@/hooks/use-status'
 import { parseHeaderNavModulesFromStatus } from '@/lib/nav-modules'
 import { useAuthStore } from '@/stores/auth-store'
@@ -44,7 +45,7 @@ export type TopNavLink = {
  * }
  */
 export function useTopNavLinks(): TopNavLink[] {
-  const { t } = useTranslation()
+  const { t,i18n } = useTranslation()
   const { status } = useStatus()
   const { auth } = useAuthStore()
 
@@ -57,6 +58,22 @@ export function useTopNavLinks(): TopNavLink[] {
 
   // Documentation link (may be external)
   const docsLink: string | undefined = status?.docs_link as string | undefined
+
+  const docsHref = useMemo(() => {
+  if (!docsLink) return undefined
+
+  const lang = normalizeInterfaceLanguage(
+    i18n.resolvedLanguage || i18n.language
+  )
+
+  try {
+    const url = new URL(docsLink)
+    url.searchParams.set('lang', lang)
+    return url.toString()
+  } catch {
+    return docsLink
+  }
+}, [docsLink, i18n.resolvedLanguage, i18n.language])
 
   const isAuthed = !!auth?.user
 
@@ -89,7 +106,11 @@ export function useTopNavLinks(): TopNavLink[] {
   // Docs (supports external links)
   if (modules?.docs !== false) {
     if (docsLink) {
-      links.push({ title: t('Docs'), href: docsLink, external: true })
+     links.push({
+  title: t('Docs'),
+  href: docsHref ?? docsLink,
+  external: true
+})
     } else {
       links.push({ title: t('Docs'), href: '/docs' })
     }

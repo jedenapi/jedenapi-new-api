@@ -221,6 +221,8 @@ export const meta = {
   description: {
     en: "Alibaba Cloud Bailian image and video generation (Wan, Qwen-Image, Z-Image)",
     zh: "阿里云百炼图片与视频生成（万相、千问图像、Z-Image）",
+    de: "Bild- und Videogenerierung mit Alibaba Cloud Bailian (Wan, Qwen-Image, Z-Image)",
+    pl: "Generowanie obrazów i wideo za pomocą Alibaba Cloud Bailian (Wan, Qwen-Image, Z-Image)",
   },
   version: "1.5.0",
   author: { name: "QuantumNous" },

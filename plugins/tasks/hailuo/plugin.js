@@ -103,6 +103,8 @@ export const meta = {
   description: {
     en: "MiniMax Hailuo video generation (text-to-video, image-to-video, and MiniMax-H3 multimodal reference)",
     zh: "MiniMax 海螺视频生成（文生视频、图生视频、MiniMax-H3 多模态参考生视频）",
+    de: "Videogenerierung mit MiniMax Hailuo (Text-zu-Video, Bild-zu-Video und multimodale Referenzgenerierung mit MiniMax-H3)",
+    pl: "Generowanie wideo za pomocą MiniMax Hailuo (na podstawie tekstu, obrazu oraz multimodalnych materiałów referencyjnych MiniMax-H3)",
   },
   version: "1.5.0",
   author: { name: "QuantumNous" },

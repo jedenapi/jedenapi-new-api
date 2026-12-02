@@ -169,6 +169,35 @@ function IsolatedHtmlContent(props: {
       wrapper
     )
 
+    if (container.classList.contains('custom-home-content')) {
+      const workflow = shadowRoot.getElementById('jeden-workflow')
+      const link = wrapper.querySelector<HTMLAnchorElement>(
+        'a[href="#jeden-workflow"]'
+      )
+
+      if (workflow && link) {
+        link.addEventListener('click', (event) => {
+          if (
+            event.defaultPrevented ||
+            event.button !== 0 ||
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey
+          ) {
+            return
+          }
+
+          // Let the browser update the fragment, then scroll inside the shadow root.
+          requestAnimationFrame(() => {
+            if (workflow.isConnected) {
+              workflow.scrollIntoView({ block: 'start' })
+            }
+          })
+        })
+      }
+    }
+
     const observer = new MutationObserver(() => syncDarkClass(wrapper))
     observer.observe(document.documentElement, {
       attributes: true,

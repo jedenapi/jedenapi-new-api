@@ -304,7 +304,7 @@ export function SetupWizard() {
             <Skeleton className='h-7 w-40' />
           ) : (
             <h1 className='text-2xl font-semibold tracking-tight'>
-              {t('Initialize')} {systemName}
+              {t('Initialize {{name}}', { name: systemName })}
             </h1>
           )}
           <p className='text-muted-foreground text-center text-sm sm:text-base'>

@@ -6,6 +6,8 @@ export const meta = {
   description: {
     en: "OpenAI Sora video generation (text-to-video, image-to-video, and remix)",
     zh: "OpenAI Sora 视频生成（文生视频、图生视频、remix）",
+    de: "Videogenerierung mit OpenAI Sora (Text-zu-Video, Bild-zu-Video und Remix)",
+    pl: "Generowanie wideo za pomocą OpenAI Sora (na podstawie tekstu i obrazu oraz remiksowanie)",
   },
   version: "1.1.0",
   channelTypes: [55, 1], // OpenAI-type channels natively serve sora with the same wire format

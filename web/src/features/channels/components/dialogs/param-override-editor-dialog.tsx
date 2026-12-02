@@ -2188,7 +2188,7 @@ function RuleEditor(ruleEditorProps: RuleEditorProps) {
               onClick={() => ruleEditorProps.duplicateOperation(operation.id)}
             >
               <Copy className='mr-1 h-3.5 w-3.5' />
-              {t('Duplicate')}
+              {t('Duplicate operation')}
             </Button>
             <Button
               type='button'

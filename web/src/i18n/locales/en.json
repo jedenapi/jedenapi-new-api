@@ -2982,7 +2982,7 @@
     "footer.columns.related.links.oneApi": "One API",
     "footer.columns.related.title": "Related Projects",
     "footer.defaultCopyright": "All rights reserved.",
-    "footer.new\u0061pi.projectAttributionSuffix": "All rights reserved. Designed and developed by the project contributors.",
+    "footer.newapi.projectAttributionSuffix": "All rights reserved. Designed and developed by the project contributors.",
     "For a stronger password": "For a stronger password",
     "For advanced custom channels this applies only to /v1/responses routes without protocol conversion.": "For advanced custom channels this applies only to /v1/responses routes without protocol conversion.",
     "For channels added after May 10, 2025, no need to remove \".\" from model names during deployment": "For channels added after May 10, 2025, no need to remove \".\" from model names during deployment",
@@ -7818,6 +7818,15 @@
     "Zhipu V4": "Zhipu V4",
     "Zoom": "Zoom",
     "Plugin routes": "Plugin routes",
-    "{{on}} of {{total}} on": "{{on}} of {{total}} on"
+    "{{on}} of {{total}} on": "{{on}} of {{total}} on",
+    "legalConsent.both": "I have read and agree to the <agreement>User Agreement</agreement> and the <privacy>Privacy Policy</privacy>.",
+    "legalConsent.agreementOnly": "I have read and agree to the <agreement>User Agreement</agreement>.",
+    "legalConsent.privacyOnly": "I have read and agree to the <privacy>Privacy Policy</privacy>.",
+    "This will delete all used, disabled, and expired redemption codes.": "This will delete all used, disabled, and expired redemption codes.",
+    "Initialize {{name}}": "Initialize {{name}}",
+    "Duplicate operation": "Duplicate operation",
+    "Inactive subscriptions: {{count}}": "Inactive subscriptions: {{count}}",
+    "No enabled API keys found": "No enabled API keys found. Create or enable one first.",
+    "No enabled API keys found. Create or enable one first.": "No enabled API keys found. Create or enable one first."
   }
 }

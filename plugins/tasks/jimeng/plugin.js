@@ -6,6 +6,8 @@ export const meta = {
   description: {
     en: "Volcengine Jimeng video generation (text-to-video, image-to-video, and first-and-last-frame)",
     zh: "火山引擎即梦视频生成（文生视频、图生视频、首尾帧）",
+    de: "Videogenerierung mit Volcengine Jimeng (Text-zu-Video, Bild-zu-Video sowie mit Start- und Endbild)",
+    pl: "Generowanie wideo za pomocą Volcengine Jimeng (na podstawie tekstu, obrazu oraz pierwszej i ostatniej klatki)",
   },
   version: "1.2.0",
   author: { name: "QuantumNous" },

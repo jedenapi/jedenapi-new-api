@@ -6,6 +6,8 @@ export const meta = {
   description: {
     en: "Shengshu Vidu video generation (text-to-video, image-to-video, first-and-last-frame, and reference-to-video)",
     zh: "生数 Vidu 视频生成（文生视频、图生视频、首尾帧、参考生视频）",
+    de: "Videogenerierung mit Shengshu Vidu (Text-zu-Video, Bild-zu-Video, mit Start- und Endbild sowie mit Referenzmaterial)",
+    pl: "Generowanie wideo za pomocą Shengshu Vidu (na podstawie tekstu, obrazu, pierwszej i ostatniej klatki oraz materiałów referencyjnych)",
   },
   version: "1.2.0",
   author: { name: "QuantumNous" },

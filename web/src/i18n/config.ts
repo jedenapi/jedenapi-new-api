@@ -22,6 +22,8 @@ import { initReactI18next } from 'react-i18next'
 
 import { convertDetectedLanguage } from './languages'
 import en from './locales/en.json'
+import pl from './locales/pl.json'
+import de from './locales/de.json'
 import fr from './locales/fr.json'
 import ja from './locales/ja.json'
 import ru from './locales/ru.json'
@@ -31,6 +33,8 @@ import zhCN from './locales/zh.json'
 
 export const resources = {
   en,
+  pl,
+  de,
   zhCN,
   fr,
   ru,
@@ -45,9 +49,10 @@ i18n
   .init({
     resources,
     fallbackLng: 'en',
-    supportedLngs: ['en', 'zhCN', 'fr', 'ru', 'ja', 'vi', 'zhTW'],
+    supportedLngs: ['en', 'zhCN', 'fr', 'ru', 'ja', 'vi', 'zhTW', 'pl', 'de'],
     load: 'currentOnly',
     nsSeparator: false, // Allow literal colons in keys (e.g., URLs, labels)
+    keySeparator: false, // Treat translation keys as literal strings
     debug: import.meta.env.DEV,
     interpolation: {
       escapeValue: false, // not needed for react as it escapes by default

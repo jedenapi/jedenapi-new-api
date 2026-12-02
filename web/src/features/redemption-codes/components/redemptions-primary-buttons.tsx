@@ -84,11 +84,9 @@ export function RedemptionsPrimaryButtons() {
         title={t('Delete Invalid Redemption Codes?')}
         desc={
           <>
-            <Trans
-              t={t}
-              i18nKey='This will delete all <strong>used</strong>, <strong>disabled</strong>, and <strong>expired</strong> redemption codes.'
-              components={{ strong: <strong /> }}
-            />
+            {t(
+              'This will delete all used, disabled, and expired redemption codes.'
+            )}
             <br />
             {t('This action cannot be undone.')}
           </>

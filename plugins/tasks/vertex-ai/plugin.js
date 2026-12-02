@@ -36,6 +36,8 @@ export const meta = {
   description: {
     en: "Google Veo and Gemini Omni Flash video generation on Vertex AI (text-to-video and image-to-video)",
     zh: "Google Veo 与 Gemini Omni Flash 视频生成（文生视频、图生视频），Vertex AI 版本",
+    de: "Videogenerierung mit Google Veo und Gemini Omni Flash auf Vertex AI (Text-zu-Video und Bild-zu-Video)",
+    pl: "Generowanie wideo za pomocą Google Veo i Gemini Omni Flash w Vertex AI (na podstawie tekstu i obrazu)",
   },
   version: "1.3.1",
   channelTypes: [41],

@@ -36,11 +36,23 @@ type ChatSettingsVisualEditorProps = {
 
 type ChatEntry = ChatEntryData
 
+const CHAT_DISPLAY_NAMES: Record<string, string> = {
+  '流畅阅读': 'FluentRead',
+  'Lobe Chat 官方示例': 'Lobe Chat Official Example',
+  'AMA 问天': 'AMA',
+}
+
+const getChatDisplayName = (name: string, language: string) => {
+  if (language.toLowerCase().startsWith('zh')) return name
+  return CHAT_DISPLAY_NAMES[name] ?? name
+}
+
 export function ChatSettingsVisualEditor({
   value,
   onChange,
 }: ChatSettingsVisualEditorProps) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const language = i18n.resolvedLanguage || i18n.language || 'en'
   const [searchText, setSearchText] = useState('')
   const [dialogOpen, setDialogOpen] = useState(false)
   const [editData, setEditData] = useState<ChatEntry | null>(null)
@@ -72,10 +84,10 @@ export function ChatSettingsVisualEditor({
     const lowerSearch = searchText.toLowerCase()
     return chats.filter(
       (chat) =>
-        chat.name.toLowerCase().includes(lowerSearch) ||
+        getChatDisplayName(chat.name, language).toLowerCase().includes(lowerSearch) ||
         chat.url.toLowerCase().includes(lowerSearch)
     )
-  }, [chats, searchText])
+  }, [chats, searchText, language])
 
   const handleSave = (data: ChatEntryData) => {
     const chatsArray = safeJsonParseWithValidation<unknown[]>(value, {
@@ -160,7 +172,7 @@ export function ChatSettingsVisualEditor({
             id: 'name',
             header: t('Chat Client Name'),
             cellClassName: 'font-medium',
-            cell: (chat) => chat.name,
+            cell: (chat) => getChatDisplayName(chat.name, language),
           },
           {
             id: 'url',

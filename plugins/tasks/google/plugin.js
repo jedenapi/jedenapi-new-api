@@ -6,6 +6,8 @@ export const meta = {
   description: {
     en: "Google Veo video generation on the Gemini API (text-to-video and image-to-video)",
     zh: "Google Veo 视频生成（文生视频、图生视频），Gemini API 版本",
+    de: "Videogenerierung mit Google Veo über die Gemini API (Text-zu-Video und Bild-zu-Video)",
+    pl: "Generowanie wideo za pomocą Google Veo przez Gemini API (na podstawie tekstu i obrazu)",
   },
   version: "1.2.0",
   author: { name: "QuantumNous" },

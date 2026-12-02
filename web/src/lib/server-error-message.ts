@@ -221,9 +221,16 @@ export function getServerErrorMessage(
   if (status === 204) return i18next.t('Content not found.')
   for (const source of sources) {
     const message = messageText(source.message)
-    if (message) return message
+    if (message) {
+      const translated = i18next.t(message, { skipInterpolation: true })
+      return translated
+    }
   }
-  return messageText(value) || (fallback ?? i18next.t('Something went wrong!'))
+  const message = messageText(value)
+  if (message) {
+    return i18next.t(message, { skipInterpolation: true })
+  }
+  return fallback ?? i18next.t('Something went wrong!')
 }
 
 /** Preserve the payload/cause so every layer can recognize the same failure. */

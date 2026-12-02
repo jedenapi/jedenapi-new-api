@@ -324,6 +324,8 @@ export const meta = {
   description: {
     en: "Volcengine Doubao Seedance video generation and Seedream image generation",
     zh: "火山引擎豆包 Seedance 视频生成与 Seedream 图片生成",
+    de: "Videogenerierung mit Volcengine Doubao Seedance und Bildgenerierung mit Seedream",
+    pl: "Generowanie wideo za pomocą Volcengine Doubao Seedance oraz obrazów za pomocą Seedream",
   },
   version: "1.5.0",
   author: { name: "QuantumNous" },
