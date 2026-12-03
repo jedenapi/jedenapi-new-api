@@ -980,6 +980,11 @@ func (user *User) delete(identity *AuthSessionIdentity) (int64, error) {
 		if err != nil {
 			return err
 		}
+		// JEDEN: invoice details are kept only while the account exists; the
+		// invoices already issued stay in the invoicing software.
+		if err := tx.Where("user_id = ?", user.Id).Delete(&BillingProfile{}).Error; err != nil {
+			return err
+		}
 		return tx.Delete(user).Error
 	}); err != nil {
 		return 0, err
@@ -1016,6 +1021,9 @@ func (user *User) HardDelete() (int64, error) {
 			}
 		}
 		if err := deleteUserAuthenticationData(tx, user.Id); err != nil {
+			return err
+		}
+		if err := tx.Where("user_id = ?", user.Id).Delete(&BillingProfile{}).Error; err != nil { // JEDEN
 			return err
 		}
 		return tx.Unscoped().Delete(user).Error

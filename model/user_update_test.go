@@ -597,6 +597,8 @@ func TestUserAccessTokenLimitAndOwnership(t *testing.T) {
 	assert.Nil(t, found)
 }
 
+// Deleting an account also deletes its invoice details (JEDEN: privacy
+// policy §5); disabling it keeps them.
 func TestDisablingUserKeepsAccessTokensAndDeletingRemovesThem(t *testing.T) {
 	setupUserUpdateTestState(t)
 	user := createAccessTokenTestUser(t, "token-lifecycle-user")
@@ -607,24 +609,34 @@ func TestDisablingUserKeepsAccessTokensAndDeletingRemovesThem(t *testing.T) {
 		require.NoError(t, DB.Model(&UserAccessToken{}).Where("user_id = ?", user.Id).Count(&count).Error)
 		return count
 	}
+	countBillingProfiles := func(userId int) int64 {
+		var count int64
+		require.NoError(t, DB.Model(&BillingProfile{}).Where("user_id = ?", userId).Count(&count).Error)
+		return count
+	}
+	require.NoError(t, SaveBillingProfile(&BillingProfile{UserId: user.Id, CustomerType: BillingCustomerIndividual, CountryCode: "PL"}))
 
 	user.Status = common.UserStatusDisabled
 	require.NoError(t, user.Update(false))
 	assert.EqualValues(t, 2, countTokens())
+	assert.EqualValues(t, 1, countBillingProfiles(user.Id))
 
 	revoked, err := user.Delete()
 	require.NoError(t, err)
 	assert.EqualValues(t, 2, revoked)
 	assert.Zero(t, countTokens())
+	assert.Zero(t, countBillingProfiles(user.Id))
 
 	hardDeleted := createAccessTokenTestUser(t, "token-hard-delete-user")
 	createTestUserAccessToken(t, hardDeleted.Id, "nap_hard_delete", 0)
+	require.NoError(t, SaveBillingProfile(&BillingProfile{UserId: hardDeleted.Id, CustomerType: BillingCustomerBusiness, CountryCode: "DE", TaxId: "811907980"}))
 	revoked, err = hardDeleted.HardDelete()
 	require.NoError(t, err)
 	assert.EqualValues(t, 1, revoked)
 	var remaining int64
 	require.NoError(t, DB.Model(&UserAccessToken{}).Where("user_id = ?", hardDeleted.Id).Count(&remaining).Error)
 	assert.Zero(t, remaining)
+	assert.Zero(t, countBillingProfiles(hardDeleted.Id))
 }
 
 func TestValidateAuthSessionWithTxChecksAccessTokenIdentity(t *testing.T) {
