@@ -205,6 +205,13 @@ func UserCriticalRateLimit(scope string) func(c *gin.Context) {
 	)
 }
 
+// BillingLookupRateLimit limits tax ID registry lookups per user, whatever the
+// critical rate limit setting: the Biała lista allows few searches a day.
+// JEDEN
+func BillingLookupRateLimit() func(c *gin.Context) {
+	return userRateLimitFactory(20, 3600, "BL")
+}
+
 func DownloadRateLimit() func(c *gin.Context) {
 	return rateLimitFactory(common.DownloadRateLimitNum, common.DownloadRateLimitDuration, "DW")
 }

@@ -31,6 +31,9 @@ import type {
   CheckinResponse,
   AccountSecurityResult,
   EmailBindingFlow,
+  BillingProfile,
+  BillingProfileInput,
+  TaxIdLookup,
 } from './types'
 
 // ============================================================================
@@ -303,5 +306,34 @@ export async function performCheckin(
     ? `/api/user/checkin?turnstile=${encodeURIComponent(turnstileToken)}`
     : '/api/user/checkin'
   const res = await api.post(url)
+  return res.data
+}
+
+// ============================================================================
+// Invoice details (JEDEN)
+// ============================================================================
+
+export async function getBillingProfile(): Promise<
+  ApiResponse<BillingProfile | null>
+> {
+  const res = await api.get('/api/user/billing', { disableDuplicate: true })
+  return res.data
+}
+
+export async function updateBillingProfile(
+  data: BillingProfileInput
+): Promise<ApiResponse<BillingProfile>> {
+  const res = await api.put('/api/user/billing', data)
+  return res.data
+}
+
+export async function lookupTaxId(
+  countryCode: string,
+  taxId: string
+): Promise<ApiResponse<TaxIdLookup>> {
+  const res = await api.post('/api/user/billing/lookup', {
+    country_code: countryCode,
+    tax_id: taxId,
+  })
   return res.data
 }

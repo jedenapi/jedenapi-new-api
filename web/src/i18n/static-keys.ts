@@ -934,4 +934,14 @@ export const STATIC_I18N_KEYS = [
   'Channel priorities changed. Refresh and try again.',
   'Invalid channel priority move',
   'Channel priority is outside the sortable range',
+  // JEDEN: invoice details form and server messages
+  'Choose your country',
+  'A field is too long',
+  'Enter a valid email address',
+  'Enter a valid tax ID',
+  'Confirm that you buy for your business activity',
+  'Choose whether you buy as a business or as a private person',
+  'Fill in your name and address to receive invoices',
+  'Fill in the company name and address',
+  'Invoice details saved',
 ] as const

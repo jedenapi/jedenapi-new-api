@@ -16,24 +16,59 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { Plus } from 'lucide-react'
+import { Download, Loader2, Plus } from 'lucide-react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/ui/button'
+import { handleServerError } from '@/lib/handle-server-error'
 
+import { exportBillingProfiles } from '../api'
 import { useUsers } from './users-provider'
 
 export function UsersPrimaryButtons() {
   const { t } = useTranslation()
   const { setOpen, setCurrentRow } = useUsers()
+  const [exporting, setExporting] = useState(false)
 
   const handleCreate = () => {
     setCurrentRow(null)
     setOpen('create')
   }
 
+  // JEDEN: invoice details for the accountant or the invoicing software.
+  const handleExportBilling = async () => {
+    setExporting(true)
+    try {
+      const blob = await exportBillingProfiles()
+      const url = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = `invoice-details-${new Date().toISOString().slice(0, 10)}.csv`
+      link.click()
+      URL.revokeObjectURL(url)
+    } catch (error) {
+      handleServerError(error, t('Failed to export invoice details'))
+    } finally {
+      setExporting(false)
+    }
+  }
+
   return (
     <div className='flex gap-2'>
+      <Button
+        size='sm'
+        variant='outline'
+        disabled={exporting}
+        onClick={() => void handleExportBilling()}
+      >
+        {exporting ? (
+          <Loader2 className='h-4 w-4 animate-spin' />
+        ) : (
+          <Download className='h-4 w-4' />
+        )}
+        {t('Export invoice details')}
+      </Button>
       <Button size='sm' onClick={handleCreate}>
         <Plus className='h-4 w-4' />
         {t('Add User')}

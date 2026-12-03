@@ -267,3 +267,12 @@ export async function adminUnbindCustomOAuth(
   )
   return res.data
 }
+
+/** JEDEN: CSV of every customer's invoice details, for the accountant. */
+export async function exportBillingProfiles(): Promise<Blob> {
+  const res = await api.get('/api/user/billing/export', {
+    responseType: 'blob',
+    disableDuplicate: true,
+  })
+  return res.data
+}

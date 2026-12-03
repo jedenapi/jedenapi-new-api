@@ -133,6 +133,10 @@ func SetApiRouter(router *gin.Engine) {
 				selfRoute.POST("/waffo-pancake/pay", middleware.CriticalRateLimit(), controller.RequestWaffoPancakePay)
 				selfRoute.POST("/aff_transfer", middleware.UserCriticalRateLimit("aff-transfer"), controller.TransferAffQuota)
 				selfRoute.PUT("/setting", controller.UpdateUserSetting)
+				// JEDEN: invoice details
+				selfRoute.GET("/billing", controller.GetBillingProfile)
+				selfRoute.PUT("/billing", middleware.UserCriticalRateLimit("billing-profile"), controller.UpdateBillingProfile)
+				selfRoute.POST("/billing/lookup", middleware.BillingLookupRateLimit(), controller.LookupBillingTaxId)
 
 				// 2FA routes
 				selfRoute.GET("/2fa/status", controller.Get2FAStatus)
@@ -155,6 +159,7 @@ func SetApiRouter(router *gin.Engine) {
 			{
 				adminRoute.GET("/", controller.GetAllUsers)
 				adminRoute.GET("/topup", controller.GetAllTopUps)
+				adminRoute.GET("/billing/export", middleware.DisableCache(), controller.ExportBillingProfiles) // JEDEN
 				adminRoute.POST("/topup/complete", controller.AdminCompleteTopUp)
 				adminRoute.GET("/search", controller.SearchUsers)
 				adminRoute.GET("/:id/oauth/bindings", controller.GetUserOAuthBindingsByAdmin)

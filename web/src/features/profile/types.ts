@@ -239,3 +239,51 @@ export interface CheckinResponse {
   /** Quota awarded for this check-in */
   quota_awarded: number
 }
+
+// JEDEN: invoice details (Dane do faktury)
+export type BillingCustomerType = 'business' | 'individual'
+
+export type TaxIdVerificationStatus =
+  | 'verified'
+  | 'not_found'
+  | 'unavailable'
+  | 'not_checked'
+
+export interface BillingProfile {
+  customer_type: BillingCustomerType
+  country_code: string
+  tax_id: string
+  company_name: string
+  full_name: string
+  street: string
+  postal_code: string
+  city: string
+  invoice_email: string
+  wants_invoice: boolean
+  business_declared: boolean
+  verification_status: TaxIdVerificationStatus | ''
+  verification_source: 'mf_whitelist' | 'vies' | ''
+  verified_name: string
+  verified_vat_status: string
+  verified_at: number
+}
+
+export type BillingProfileInput = Omit<
+  BillingProfile,
+  | 'verification_status'
+  | 'verification_source'
+  | 'verified_name'
+  | 'verified_vat_status'
+  | 'verified_at'
+>
+
+export interface TaxIdLookup {
+  status: TaxIdVerificationStatus
+  source?: 'mf_whitelist' | 'vies'
+  name?: string
+  address?: string
+  street?: string
+  postal_code?: string
+  city?: string
+  vat_status?: string
+}
